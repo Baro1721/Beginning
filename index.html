@@ -109,8 +109,17 @@ canvas{height:100%;max-width:100%;aspect-ratio:3/4;border-radius:16px;touch-acti
 #rpov{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;background:rgba(10,18,32,.84);color:#fff;border-radius:14px;padding:20px;z-index:5}#rpov h1{margin:0;font-size:28px}#rpov .big{font-size:56px}#rpov button{background:#27c46b;color:#fff;border:0;border-radius:99px;padding:12px 30px;font-size:19px;font-weight:900;cursor:pointer}#rpov button.alt{background:#4a5d73}
 #rpmsg{color:#fff;font-weight:800;margin-top:8px;text-align:center;min-height:22px;max-width:420px;text-shadow:0 2px 4px rgba(0,0,0,.5)}#rplives{letter-spacing:2px}
 @media(max-width:480px){#th{display:none}.logo img{height:38px}}
+#bs{position:fixed;inset:0;z-index:20;background:linear-gradient(#0b3b66,#0e6ba8 60%,#1a8fc4);display:none;flex-direction:column;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px))}#bs.on{display:flex}#bs .bar{color:#fff}
+#bswrap{position:relative;flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}#bsc{display:block;height:auto;max-width:100%;border-radius:14px;touch-action:none;box-shadow:0 8px 24px rgba(0,20,50,.45)}
+#bsov{position:absolute;inset:0;display:none;overflow:auto;background:rgba(8,40,72,.93);color:#fff;border-radius:14px;padding:14px;text-align:center;z-index:6}#bsov h1{margin:0;font-size:28px}
+#bsov input{padding:12px;border-radius:12px;border:2px solid #7cc4ea;background:#fff;color:#12304f;font-size:17px;font-weight:700;text-align:center;width:min(280px,80vw);box-sizing:border-box}
+#bsov button{border:0;border-radius:99px;padding:11px 26px;font-size:17px;font-weight:900;cursor:pointer;color:#fff;background:#4a5d73}#bsov button.go{background:#27c46b;box-shadow:0 5px 0 #17803f}#bsov button.sm{padding:11px 18px}
+.btrow{display:flex;gap:8px;align-items:center}.btcode{font-size:46px;font-weight:900;letter-spacing:8px;background:#fff;color:#0e4d80;border-radius:16px;padding:6px 18px}.bterr{color:#ffd1d1;min-height:20px;font-weight:700;margin:0;max-width:300px}
+#bsctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%;max-width:520px;margin-top:8px}#bsctl button{background:#ff8a1f;color:#fff;border:0;border-radius:12px;padding:9px 11px;font-weight:900;font-size:13px;cursor:pointer;box-shadow:0 4px 0 #b85c0e}#bsctl button.on,#bsctl button.go{background:#27c46b;box-shadow:0 4px 0 #17803f}#bsctl button.alt{background:#4a5d73;box-shadow:0 4px 0 #2d3b4b}#bsctl button:disabled{opacity:.45}
+#bspl{display:flex;gap:8px;width:100%;max-width:560px;margin-bottom:4px}#bspl .pp{flex:1;min-width:0}#bsmsg{color:#fff;font-weight:800;margin-top:6px;min-height:22px;text-align:center;max-width:520px}
 @media(max-width:760px){header{padding:10px 12px;gap:6px}.logo b,.btn.hide{display:none}.btn{padding:10px 12px;font-size:14px}.row{grid-template-columns:1fr 1fr 1fr}.ban{grid-column:1/4;min-height:100px}.arr{display:none}.tile{font-size:34px}.tile b{font-size:11px}.search input{padding:10px 0;font-size:14px}}
 </style>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
 <header>
@@ -125,7 +134,7 @@ canvas{height:100%;max-width:100%;aspect-ratio:3/4;border-radius:16px;touch-acti
 
 <main>
 <div class="row" id="r1"><div class="ban" style="background:linear-gradient(120deg,#16a6c9,#34d1c0)"><h3>Hyper-casual game</h3><p>3 game</p><i>🤪</i></div><div class="tile" id="open" data-n="hứng bóng husky chó" style="background:linear-gradient(135deg,#ff9a3c,#ffd23f)">🐶🎾<span class="tag">MỚI</span><b>Hứng Bóng</b></div><div class="tile" id="openRp" data-n="roll up pet hamster" style="background:linear-gradient(135deg,#f6a23a,#ffd98a)">🐹<span class="tag">MỚI</span><b>Roll Up Pet</b></div><div class="tile" id="openGr" data-n="gate rush xe bãi đỗ parking" style="background:linear-gradient(135deg,#ef5350,#ffb199)">🚗<span class="tag">MỚI</span><b>Gate Rush</b></div><button class="arr">›</button></div>
-<div class="row two" id="r8"><div class="ban" style="background:linear-gradient(120deg,#7b2cbf,#c77dff)"><h3>Board game</h3><p>5 game</p><i>🎲</i></div><div class="tile" id="openCaro" data-n="cờ caro caro gomoku board" style="background:linear-gradient(135deg,#ff5a5f,#2f9bff)">❌⭕<span class="tag">MỚI</span><b>Cờ Caro</b></div><div class="tile" id="openChess" data-n="cờ vua chess board" style="background:linear-gradient(135deg,#2b2d42,#6c7a9c)">♞<span class="tag">MỚI</span><b>Cờ Vua</b></div><div class="tile" id="openXq" data-n="cờ tướng xiangqi board" style="background:linear-gradient(135deg,#b3202a,#f0a030)">帥<span class="tag">MỚI</span><b>Cờ Tướng</b></div><div class="tile" id="openLudo" data-n="cờ cá ngựa ludo board" style="background:linear-gradient(135deg,#ff8fb1,#ffd166)">🐴<span class="tag">MỚI</span><b>Cờ Cá Ngựa</b></div><div class="tile" id="openMono" data-n="cờ tỉ phú monopoly board" style="background:linear-gradient(135deg,#6bd6c1,#7aa7ff)">🏙️<span class="tag">MỚI</span><b>Cờ Tỉ Phú</b></div></div>
+<div class="row two" id="r8"><div class="ban" style="background:linear-gradient(120deg,#7b2cbf,#c77dff)"><h3>Board game</h3><p>6 game</p><i>🎲</i></div><div class="tile" id="openCaro" data-n="cờ caro caro gomoku board" style="background:linear-gradient(135deg,#ff5a5f,#2f9bff)">❌⭕<span class="tag">MỚI</span><b>Cờ Caro</b></div><div class="tile" id="openChess" data-n="cờ vua chess board" style="background:linear-gradient(135deg,#2b2d42,#6c7a9c)">♞<span class="tag">MỚI</span><b>Cờ Vua</b></div><div class="tile" id="openXq" data-n="cờ tướng xiangqi board" style="background:linear-gradient(135deg,#b3202a,#f0a030)">帥<span class="tag">MỚI</span><b>Cờ Tướng</b></div><div class="tile" id="openLudo" data-n="cờ cá ngựa ludo board" style="background:linear-gradient(135deg,#ff8fb1,#ffd166)">🐴<span class="tag">MỚI</span><b>Cờ Cá Ngựa</b></div><div class="tile" id="openMono" data-n="cờ tỉ phú monopoly board" style="background:linear-gradient(135deg,#6bd6c1,#7aa7ff)">🏙️<span class="tag">MỚI</span><b>Cờ Tỉ Phú</b></div><div class="tile" id="openBs" data-n="hải chiến battleship bắn tàu" style="background:linear-gradient(135deg,#0e6ba8,#46c1d6)">🚢<span class="tag">MỚI</span><b>Hải Chiến</b></div></div>
 <p class="foot">Baro · Game đơn giản, chơi liền, không cần tải</p>
 </main>
 
@@ -162,6 +171,13 @@ canvas{height:100%;max-width:100%;aspect-ratio:3/4;border-radius:16px;touch-acti
 <div id="grctl"><button id="grundo">↶ Đi lại</button><button id="grreset">↺ Chơi lại</button></div>
 <div id="grlvs"></div>
 <div id="grmsg">Chạm vào xe để xe chạy thẳng tới khi gặp vật cản. Đưa xe ĐỎ ra khỏi cổng xanh!</div>
+</div>
+<div id="bs">
+<div class="bar"><button id="bsback" class="mm">← Main menu</button><span id="bsstat"></span><span style="margin-left:auto"></span><button id="bsmute">🔊</button></div>
+<div id="bspl"></div>
+<div id="bswrap"><canvas id="bsc" width="400" height="400"></canvas><div id="bsov"></div></div>
+<div id="bsctl"></div>
+<div id="bsmsg"></div>
 </div>
 
 <div id="play">
@@ -795,7 +811,7 @@ $('#openRp').onclick=()=>{$('#rp').classList.add('on');A();startMusic('tense');r
 $('#rpback').onclick=()=>{rp.tok++;rp.st='idle';stopMusic();$('#rp').classList.remove('on')};
 /* keep every canvas square on screen whatever the phone orientation */
 function fitTo(wrap,cv){const w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h)return;const ar=cv.width/cv.height,cw=Math.min(w,h*ar);cv.style.width=cw+'px';cv.style.height=cw/ar+'px'}
-[['#stage','#cv'],['#cwrap','#cc'],['#bgwrap','#bgc'],['#pgwrap','#pgc'],['#rpwrap','#rpc']].forEach(([a,b])=>{const w=$(a),c=$(b);if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>fitTo(w,c)).observe(w);addEventListener('resize',()=>fitTo(w,c))});
+[['#stage','#cv'],['#cwrap','#cc'],['#bgwrap','#bgc'],['#pgwrap','#pgc'],['#rpwrap','#rpc'],['#bswrap','#bsc']].forEach(([a,b])=>{const w=$(a),c=$(b);if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>fitTo(w,c)).observe(w);addEventListener('resize',()=>fitTo(w,c))});
 /* ---------- GATE RUSH ---------- */
 const GRC=['#e74c3c','#3498db','#f1c40f','#2ecc71','#9b59b6','#e67e22','#1abc9c','#ff7aa8'];
 let gr={lv:0,cars:[],hist:[],moves:0,won:false};
@@ -823,6 +839,131 @@ $('#grreset').onclick=()=>grLoad(gr.lv);
 $('#openGr').onclick=()=>{$('#gr').classList.add('on');A();const s=grSave().s;let l=0;while(l<GRL.length-1&&s[l]>0)l++;grLoad(l)};
 $('#grback').onclick=()=>{$('#gr').classList.remove('on')};
 $('#pgmute').onclick=()=>{muted=!muted;$('#pgmute').textContent=$('#bgmute').textContent=$('#cmute').textContent=muted?'🔇':'🔊';if(MB)MB.gain.value=muted?0:.5};
+/* ---------- HẢI CHIẾN (Battleship online qua Supabase) ---------- */
+const SB_URL='https://itrlycipcvhmxiqnasvk.supabase.co',SB_KEY='sb_publishable_Vnv2pOslKB2J9FnFO8qOpQ_pxQStSy9';
+const SHIPS=[{id:'carrier',n:'Tàu sân bay',s:'Sân bay',len:5},{id:'battleship',n:'Tàu chiến',s:'Tàu chiến',len:4},{id:'cruiser',n:'Tàu tuần dương',s:'Tuần dương',len:3},{id:'submarine',n:'Tàu ngầm',s:'Tàu ngầm',len:3},{id:'destroyer',n:'Tàu khu trục',s:'Khu trục',len:2}];
+const BTCOL=['#6c8cff','#ff7a8a','#7ad7a0','#ffcf5c','#b79cff'],BERR={not_authenticated:'Chưa đăng nhập được',room_not_found:'Không tìm thấy phòng này',room_full:'Phòng đã đầy',forbidden:'Bạn không ở trong phòng này',wrong_state:'Chưa đến bước này',already_placed:'Bạn đã xếp tàu rồi',bad_fleet:'Đội tàu chưa hợp lệ',bad_ship:'Tàu không hợp lệ',bad_size:'Sai kích thước tàu',out_of_bounds:'Tàu ra ngoài bàn',bad_shape:'Tàu phải nằm thẳng hàng',overlap:'Tàu bị chồng lên nhau',not_your_turn:'Chưa tới lượt bạn',already_shot:'Ô này đã bắn rồi',bad_cell:'Ô không hợp lệ',cannot_resign:'Không đầu hàng được lúc này',not_timed_out:'Đối thủ chưa quá thời gian',not_finished:'Ván chưa kết thúc'};
+const btc=$('#bsc'),btx=btc.getContext('2d');
+let sb=null,BT={room:null,uid:null,fleet:[],placed:false,shots:[],sel:-1,cur:'carrier',o:'h',fx:[],ch:null,poll:null,last:0,reveal:null,revealing:false,hover:-1,busy:false,loopTok:0,endShown:false,endTimer:null,note:null,showTo:false};
+function btErrText(e){const m=(e&&e.message)||String(e);for(const k in BERR)if(m.includes(k))return BERR[k];if(/anonymous/i.test(m))return 'Chưa bật "Allow anonymous sign-ins" trong Supabase (Authentication → Sign In / Providers)';if(/fetch|network|load failed/i.test(m))return 'Không kết nối được máy chủ. Hãy mở bản đã đưa lên GitHub Pages và kiểm tra mạng.';return m}
+function btClient(){if(sb)return sb;if(!window.supabase)throw new Error('Không tải được thư viện Supabase (cần có mạng)');sb=window.supabase.createClient(SB_URL,SB_KEY);return sb}
+async function btAuth(){const c=btClient();let r=await c.auth.getSession();let s=r.data&&r.data.session;if(!s){const x=await c.auth.signInAnonymously();if(x.error)throw x.error;s=x.data.session}BT.uid=s.user.id;return s.user.id}
+const btOv=h=>{const o=$('#bsov');o.innerHTML=h;o.style.display='flex';return o},btNoOv=()=>{$('#bsov').style.display='none'},btMsg=t=>{$('#bsmsg').textContent=t};
+function btBtns(list){const c=$('#bsctl');c.innerHTML='';list.forEach(o=>{const b=document.createElement('button');b.textContent=o.t;if(o.on===false)b.disabled=true;if(o.cls)b.className=o.cls;b.onclick=o.f;c.appendChild(b)})}
+function btSize(w,h){if(btc.width!==w||btc.height!==h){btc.width=w;btc.height=h}fitTo($('#bswrap'),btc)}
+const btName=()=>user?user.name:(LS.get('baro_bs_name')||'Người chơi'),cellName=c=>'ABCDEFGHIJ'[c%10]+(((c/10)|0)+1),btOpp=()=>BT.room.host===BT.uid?BT.room.guest:BT.room.host;
+async function btRun(fn){try{const a=A();if(a&&a.resume)a.resume();const e=$('#bterr');if(e)e.textContent='';await fn()}catch(e){console.error(e);const el=$('#bterr');if(el)el.textContent=btErrText(e);else btMsg(btErrText(e))}}
+function btCleanup(){if(BT.poll){clearInterval(BT.poll);BT.poll=null}if(BT.ch&&sb){try{sb.removeChannel(BT.ch)}catch(e){}BT.ch=null}if(BT.endTimer){clearTimeout(BT.endTimer);BT.endTimer=null}}
+function btReset(){BT.fleet=[];BT.placed=false;BT.shots=[];BT.sel=-1;BT.fx=[];BT.reveal=null;BT.revealing=false;BT.endShown=false;BT.cur=SHIPS[0].id;BT.o='h';BT.note=null;if(BT.endTimer){clearTimeout(BT.endTimer);BT.endTimer=null}}
+/* ----- lobby ----- */
+function btLobby(code){btCleanup();BT.room=null;btReset();btSize(400,400);btBtns([]);$('#bspl').innerHTML='';btMsg('');const last=LS.get('baro_bs_room');
+ btOv(`<div class="pgin"><div style="font-size:54px">🚢</div><h1>Hải Chiến</h1><p style="margin:0">Đấu tàu 1 chọi 1 online</p><input id="btname" maxlength="16" placeholder="Tên của bạn" value="${esc(btName())}">`+
+ (code?`<p style="margin:0">Bạn được mời vào phòng <b>${esc(code)}</b></p><button class="go" id="btjoin0">⚓ Vào phòng</button>`:`<button class="go" id="btcreate">➕ Tạo phòng</button><div class="btrow"><input id="btcode" maxlength="6" placeholder="MÃ PHÒNG" style="width:150px;text-transform:uppercase"><button class="go sm" id="btjoin">Vào</button></div>${last?`<button id="btback">↩ Quay lại phòng ${esc(last)}</button>`:''}`)+
+ `<p id="bterr" class="bterr"></p></div>`);
+ const nm=()=>{const v=($('#btname').value||'').trim().slice(0,16)||'Người chơi';LS.set('baro_bs_name',v);return v};
+ const join=c=>btRun(async()=>{const name=nm();await btAuth();const r=await sb.rpc('bs_join_room',{p_code:c,p_name:name});if(r.error)throw r.error;await btEnter(r.data)});
+ if(code)$('#btjoin0').onclick=()=>join(code);
+ else{$('#btcreate').onclick=()=>btRun(async()=>{const name=nm();await btAuth();const r=await sb.rpc('bs_create_room',{p_name:name});if(r.error)throw r.error;await btEnter(r.data)});
+  $('#btjoin').onclick=()=>{const c=($('#btcode').value||'').trim().toUpperCase();if(c.length<4){$('#bterr').textContent='Hãy nhập mã phòng';return}return join(c)};
+  if(last)$('#btback').onclick=()=>join(last)}}
+async function btEnter(room){btCleanup();btReset();BT.room=room;BT.last=Date.now();LS.set('baro_bs_room',room.code);
+ const f=await sb.from('bs_fleets').select('ships').eq('room_id',room.id).eq('player',BT.uid).maybeSingle();
+ if(f.data&&f.data.ships){BT.fleet=f.data.ships.map(s=>({id:s.name,cells:s.cells,o:s.cells.length>1&&s.cells[1]-s.cells[0]===10?'v':'h'}));BT.placed=true}
+ const s=await sb.from('bs_shots').select('*').eq('room_id',room.id).order('id');(s.data||[]).forEach(x=>btShot(x,true));
+ BT.ch=sb.channel('bs-'+room.id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'bs_rooms',filter:'id=eq.'+room.id},p=>btRoom(p.new)).on('postgres_changes',{event:'INSERT',schema:'public',table:'bs_shots',filter:'room_id=eq.'+room.id},p=>btShot(p.new)).subscribe();
+ BT.poll=setInterval(()=>btSync().catch(()=>{}),2500);btRender()}
+async function btSync(){if(!BT.room)return;const id=BT.room.id,r=await sb.from('bs_rooms').select('*').eq('id',id).maybeSingle();
+ if(r.data){const o=BT.room,n=r.data;if(o.status!==n.status||o.turn!==n.turn||o.guest!==n.guest||o.winner!==n.winner||o.guest_name!==n.guest_name)btRoom(n)}
+ if(BT.room&&(BT.room.status==='playing'||BT.room.status==='finished')){const s=await sb.from('bs_shots').select('*').eq('room_id',id).order('id');(s.data||[]).forEach(x=>btShot(x))}}
+function btRoom(n){const o=BT.room||n;BT.room=n;if(o.turn!==n.turn||o.status!==n.status){BT.last=Date.now();BT.showTo=false}if(o.status==='finished'&&n.status==='placing')btReset();btRender()}
+function btLeave(){LS.set('baro_bs_room',null);btCleanup();btLobby()}
+/* ----- shots & effects ----- */
+function btShot(s,quiet){const k=s.shooter+':'+s.cell;if(BT.shots.some(x=>x.shooter+':'+x.cell===k))return;BT.shots.push(s);const mine=s.shooter===BT.uid,res=s.result,nm=(SHIPS.find(x=>x.id===s.sunk_ship)||{}).n||'';
+ BT.fx.push({board:mine?'enemy':'mine',cell:s.cell,type:res==='miss'?'miss':'hit',t0:performance.now()});if(quiet)return;
+ if(res==='miss'){sf(300,150,.14,'sine',.1);if(!muted)noise(.18,1300,.3)}else{sf(120,40,.3,'sawtooth',.25);if(!muted)noise(.22,2600,.4);if(res==='sunk'){sf(90,30,.6,'sawtooth',.3,.05);sf(500,200,.5,'triangle',.1,.1)}if(!mine)try{if(navigator.vibrate)navigator.vibrate(120)}catch(e){}}
+ const t=mine?(res==='miss'?'Trượt! 💦':res==='hit'?'TRÚNG! 🔥':'Đánh chìm '+nm+'! 💥'):(res==='miss'?'Đối thủ bắn trượt':res==='hit'?'Tàu của bạn bị trúng!':nm+' của bạn bị chìm!');BT.note={t,exp:Date.now()+2600};
+ if(BT.room&&BT.room.status==='playing')btBattleUI()}
+/* ----- render dispatcher ----- */
+function btRender(){const r=BT.room;if(!r)return;btPlayers();
+ if(r.status==='waiting'){btSize(400,400);btWaiting()}
+ else if(r.status==='placing'){btSize(400,400);btNoOv();if(BT.placed){btBtns([{t:'🚪 Rời phòng',cls:'alt',f:btLeave}]);btMsg('Đã sẵn sàng! Chờ đối thủ xếp tàu…')}else btPlaceUI()}
+ else if(r.status==='playing'){btSize(400,720);btNoOv();btBattleUI()}
+ else{btSize(400,720);btFinishUI()}}
+function btPlayers(){const r=BT.room,me=r.host===BT.uid,mn=me?r.host_name:r.guest_name,on=me?r.guest_name:r.host_name,lost=who=>BT.shots.filter(s=>s.shooter!==who&&s.result==='sunk').length,turn=r.status==='playing'?r.turn:null;
+ const card=(n,k,isTurn,id)=>`<div class="pp${isTurn?' on':''}" style="--pc:#ffd23f"><img src="${chibiURL(k,isTurn)}" alt=""><div>${esc(n||'Đang chờ…')}<small>${r.status==='waiting'||r.status==='placing'?'':'Còn '+(5-lost(id))+'/5 tàu'}</small></div></div>`;
+ $('#bspl').innerHTML=card(mn+' (bạn)',me?0:1,turn===BT.uid,BT.uid)+card(on,me?1:0,turn&&turn!==BT.uid,btOpp())}
+function btWaiting(){const r=BT.room,link=location.origin+location.pathname+'?room='+r.code,local=!/^https?:$/.test(location.protocol);btBtns([]);
+ btOv(`<div class="pgin"><h1>Mã phòng</h1><div class="btcode">${r.code}</div><p style="margin:0">Gửi mã hoặc link cho bạn bè.<br>Đang chờ đối thủ vào phòng…</p>${local?'<p class="bterr">Bạn đang mở file trong máy nên link mời không dùng được. Hãy mở bản trên GitHub Pages.</p>':''}<button class="go" id="btcopy">📋 Sao chép link mời</button><button id="btleave">🚪 Huỷ phòng</button></div>`);
+ $('#btcopy').onclick=async()=>{try{await navigator.clipboard.writeText(link);btMsg('Đã sao chép link mời!')}catch(e){prompt('Sao chép link này:',link)}};$('#btleave').onclick=btLeave}
+/* ----- placement ----- */
+const btCells=(st,len,o)=>Array.from({length:len},(_,i)=>o==='h'?st+i:st+i*10);
+function btFits(cells,o,st,len){if(o==='h'&&st%10+len>10)return false;if(o==='v'&&((st/10)|0)+len>10)return false;return !BT.fleet.some(s=>s.cells.some(x=>cells.includes(x)))}
+function btPlaceUI(){const f=BT.fleet;if(!BT.cur||f.some(x=>x.id===BT.cur)){const nx=SHIPS.find(s=>!f.some(x=>x.id===s.id));BT.cur=nx?nx.id:null}
+ btMsg(f.length===5?'Đội tàu đã đủ! Bấm "Sẵn sàng" khi ưng ý.':'Chọn tàu rồi chạm vào ô để đặt. Chạm vào tàu đã đặt để nhấc lên.');
+ btBtns([...SHIPS.map(s=>{const placed=f.find(x=>x.id===s.id);return{t:(placed?'✔ ':'')+s.s+' '+s.len,cls:BT.cur===s.id?'on':'',f:()=>{if(placed){BT.fleet=f.filter(x=>x!==placed);BT.o=placed.o}BT.cur=s.id;btPlaceUI()}}}),
+  {t:BT.o==='h'?'↔ Ngang':'↕ Dọc',f:()=>{BT.o=BT.o==='h'?'v':'h';btPlaceUI()}},{t:'🎲 Ngẫu nhiên',f:btRandom},{t:'🧹 Xoá',cls:'alt',f:()=>{BT.fleet=[];BT.cur=SHIPS[0].id;btPlaceUI()}},{t:'✅ Sẵn sàng',on:f.length===5,cls:'go',f:btReady}])}
+function btPlaceCell(c){const f=BT.fleet,hit=f.find(s=>s.cells.includes(c));if(hit){BT.fleet=f.filter(s=>s!==hit);BT.cur=hit.id;BT.o=hit.o;btPlaceUI();return}
+ if(!BT.cur)return;const sh=SHIPS.find(s=>s.id===BT.cur),cells=btCells(c,sh.len,BT.o);
+ if(!btFits(cells,BT.o,c,sh.len)){btMsg('Không đặt được ở đây (ra ngoài bàn hoặc đè tàu khác)');sf(200,150,.08,'square',.06);return}
+ f.push({id:sh.id,cells,o:BT.o});sf(500,350,.07,'triangle',.1);btPlaceUI()}
+function btRandom(){BT.fleet=[];for(const sh of SHIPS){for(let t=0;t<500;t++){const o=Math.random()<.5?'h':'v',st=Math.random()*100|0,cells=btCells(st,sh.len,o);if(btFits(cells,o,st,sh.len)){BT.fleet.push({id:sh.id,cells,o});break}}}BT.cur=null;sf(600,900,.1,'triangle',.08);btPlaceUI()}
+const btReady=()=>btRun(async()=>{if(BT.fleet.length!==5)return;const r=await sb.rpc('bs_place_fleet',{p_room:BT.room.id,p_ships:BT.fleet.map(s=>({name:s.id,cells:s.cells}))});if(r.error)throw r.error;BT.placed=true;BT.room=r.data;BT.last=Date.now();btRender()});
+/* ----- battle ----- */
+function btBattleUI(){const r=BT.room,my=r.turn===BT.uid,sel=BT.sel,note=BT.note&&Date.now()<BT.note.exp?BT.note.t+' · ':'';
+ btMsg(note+(my?(sel>=0?'Ngắm '+cellName(sel)+' — bấm 🔥 Bắn!':'Lượt của bạn! Chạm một ô trên bàn đối thủ để ngắm.'):'Lượt của đối thủ… 🤞'));
+ const b=[{t:'🔥 Bắn!',on:my&&sel>=0&&!BT.busy,cls:'go',f:btFire}];if(!my&&Date.now()-BT.last>90000)b.push({t:'⏱ Xin xử thắng (đối thủ im lặng)',f:btTimeout});b.push({t:'🏳️ Đầu hàng',cls:'alt',f:btResign});btBtns(b)}
+const btFire=()=>btRun(async()=>{const c=BT.sel;if(c<0||BT.busy)return;BT.busy=true;btBattleUI();try{const r=await sb.rpc('bs_fire',{p_room:BT.room.id,p_cell:c});if(r.error)throw r.error;const x=r.data;BT.sel=-1;btShot({shooter:BT.uid,cell:c,result:x.result,sunk_ship:x.sunk});
+  if(x.winner)BT.room={...BT.room,status:'finished',winner:x.winner,turn:null,end_reason:'all_sunk'};else BT.room={...BT.room,turn:btOpp()};BT.last=Date.now();BT.showTo=false}catch(e){btSync().catch(()=>{});throw e}finally{BT.busy=false;btRender()}});
+const btTimeout=()=>btRun(async()=>{const r=await sb.rpc('bs_claim_timeout',{p_room:BT.room.id});if(r.error)throw r.error;BT.room=r.data;btRender()});
+const btResign=()=>btRun(async()=>{if(!confirm('Đầu hàng ván này?'))return;const r=await sb.rpc('bs_resign',{p_room:BT.room.id});if(r.error)throw r.error;BT.room=r.data;btRender()});
+/* ----- finish ----- */
+function btFinishUI(){const r=BT.room;btBtns([{t:'📋 Kết quả',f:btResultOv},{t:'🚪 Rời phòng',cls:'alt',f:btLeave}]);btMsg('');
+ if(!BT.reveal&&!BT.revealing){BT.revealing=true;sb.rpc('bs_reveal',{p_room:r.id}).then(x=>{BT.reveal=x.data||[];BT.revealing=false}).catch(()=>{BT.revealing=false})}
+ if(!BT.endShown&&!BT.endTimer)BT.endTimer=setTimeout(()=>{BT.endTimer=null;if(BT.room&&BT.room.status==='finished')btResultOv()},1500)}
+function btResultOv(){const r=BT.room,win=r.winner===BT.uid,why={all_sunk:win?'Bạn đã đánh chìm toàn bộ hạm đội!':'Hạm đội của bạn đã bị đánh chìm!',resigned:win?'Đối thủ đã đầu hàng':'Bạn đã đầu hàng',timeout:win?'Đối thủ bỏ cuộc (quá thời gian)':'Bạn đã hết thời gian'}[r.end_reason]||'';BT.endShown=true;
+ if(win){[523.25,659.25,783.99,1046.5].forEach((f,i)=>sf(f,f*1.004,.35,'triangle',.07,i*.1))}else sf(300,110,.8,'sine',.1);
+ btOv(`<div class="pgin"><div style="font-size:60px">${win?'🏆':'💥'}</div><h1>${win?'Bạn thắng!':'Bạn thua!'}</h1><p style="margin:0">${why}</p><button class="go" id="btrm">🔁 Chơi lại</button><button id="btsee">👀 Xem bàn đối thủ</button><button id="btlv">🚪 Rời phòng</button><p id="bterr" class="bterr"></p></div>`);
+ $('#btrm').onclick=()=>btRun(async()=>{const x=await sb.rpc('bs_rematch',{p_room:r.id});if(x.error)throw x.error;btReset();BT.room=x.data;BT.last=Date.now();btRender()});$('#btsee').onclick=btNoOv;$('#btlv').onclick=btLeave}
+/* ----- drawing ----- */
+const BG=[30,46,34],BM=[80,476,24];
+function btWater(g,ox,oy,cs,lab){for(let r=0;r<10;r++)for(let c=0;c<10;c++){g.fillStyle=(r+c)&1?'#2a9fd6':'#35aee3';g.fillRect(ox+c*cs,oy+r*cs,cs,cs)}
+ g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=1;g.beginPath();for(let i=0;i<=10;i++){g.moveTo(ox+i*cs,oy);g.lineTo(ox+i*cs,oy+10*cs);g.moveTo(ox,oy+i*cs);g.lineTo(ox+10*cs,oy+i*cs)}g.stroke();
+ g.fillStyle='#d9f3ff';g.font='bold '+Math.max(10,cs*.38)+'px "Trebuchet MS",sans-serif';g.textAlign='center';g.textBaseline='middle';for(let i=0;i<10;i++){g.fillText('ABCDEFGHIJ'[i],ox+i*cs+cs/2,oy-cs*.32);g.fillText(String(i+1),ox-cs*.36,oy+i*cs+cs/2)}
+ g.font='bold 14px "Trebuchet MS",sans-serif';g.fillText(lab,ox+cs*5,oy-cs*.95)}
+function btShipDraw(g,ox,oy,cs,s,al){const idx=Math.max(0,SHIPS.findIndex(x=>x.id===s.id)),c0=s.cells[0],hz=s.cells.length<2||s.cells[1]-s.cells[0]===1,x=ox+(c0%10)*cs,y=oy+((c0/10)|0)*cs,w=hz?s.cells.length*cs:cs,h=hz?cs:s.cells.length*cs;
+ g.save();g.globalAlpha=al;rrF(g,x+3,y+3,w-6,h-6,cs*.35,BTCOL[idx],'rgba(0,0,0,.35)');g.fillStyle='rgba(255,255,255,.28)';g.beginPath();g.roundRect(x+6,y+6,hz?w-12:(cs-12)*.45,hz?(cs-12)*.45:h-12,5);g.fill();
+ g.fillStyle='rgba(20,40,70,.5)';for(let i=1;i<s.cells.length;i++){g.beginPath();g.arc(hz?x+i*cs+cs/2:x+cs/2,hz?y+cs/2:y+i*cs+cs/2,cs*.09,0,7);g.fill()}chibi(g,x+cs/2,y+cs/2,cs*.3,idx,false);g.restore()}
+function btMark(g,ox,oy,cs,cell,type){const x=ox+(cell%10)*cs+cs/2,y=oy+((cell/10)|0)*cs+cs/2;
+ if(type==='miss'){g.fillStyle='rgba(255,255,255,.92)';g.beginPath();g.arc(x,y,cs*.12,0,7);g.fill();g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=2;g.beginPath();g.arc(x,y,cs*.26,0,7);g.stroke()}
+ else{const gr=g.createRadialGradient(x,y,1,x,y,cs*.44);gr.addColorStop(0,'#fff6a8');gr.addColorStop(.45,'#ff9a3c');gr.addColorStop(1,'#e53935');g.fillStyle=gr;g.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8,r=(i%2?.26:.46)*cs;g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}g.closePath();g.fill()}}
+function btDraw(n){const g=btx,W=btc.width,H=btc.height,r=BT.room;g.clearRect(0,0,W,H);const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#0f5a93');gr.addColorStop(1,'#0b3b66');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ if(!r)return;
+ if(r.status==='waiting'||r.status==='placing'){btWater(g,30,30,34,'BÀN CỦA BẠN');for(const s of BT.fleet)btShipDraw(g,30,30,34,s,1);
+  if(!BT.placed&&BT.hover>=0&&BT.cur){const sh=SHIPS.find(x=>x.id===BT.cur),cells=btCells(BT.hover,sh.len,BT.o),ok=btFits(cells,BT.o,BT.hover,sh.len);g.fillStyle=ok?'rgba(80,255,140,.5)':'rgba(255,80,80,.5)';for(const c of cells)if(c<100&&(BT.o==='v'||c%10>=BT.hover%10))g.fillRect(30+(c%10)*34+1,30+((c/10)|0)*34+1,32,32)}return}
+ const my=r.status==='playing'&&r.turn===BT.uid;
+ btWater(g,BG[0],BG[1],BG[2],'BÀN ĐỐI THỦ');btWater(g,BM[0],BM[1],BM[2],'BÀN CỦA BẠN');
+ g.strokeStyle='#ffd23f';g.lineWidth=4;g.globalAlpha=.6+.4*Math.sin(n/200);if(r.status==='playing'){const b=my?BG:BM;g.strokeRect(b[0]-3,b[1]-3,b[2]*10+6,b[2]*10+6)}g.globalAlpha=1;
+ if(r.status==='playing'){g.fillStyle='#fff';g.font='bold 17px "Trebuchet MS",sans-serif';g.textAlign='center';g.fillText(my?'🔥 LƯỢT CỦA BẠN':'⏳ LƯỢT ĐỐI THỦ',200,412)}
+ if(BT.reveal)for(const s of BT.reveal)btShipDraw(g,BG[0],BG[1],BG[2],{id:s.name,cells:s.cells},.6);
+ for(const s of BT.shots)if(s.shooter===BT.uid)btMark(g,BG[0],BG[1],BG[2],s.cell,s.result==='miss'?'miss':'hit');
+ if(BT.sel>=0&&my){const x=BG[0]+(BT.sel%10)*BG[2]+BG[2]/2,y=BG[1]+((BT.sel/10)|0)*BG[2]+BG[2]/2,p=BG[2]*(.34+.05*Math.sin(n/120));g.strokeStyle='#ffd23f';g.lineWidth=3;g.beginPath();g.arc(x,y,p,0,7);g.moveTo(x-p-6,y);g.lineTo(x+p+6,y);g.moveTo(x,y-p-6);g.lineTo(x,y+p+6);g.stroke()}
+ const mine=new Set(BT.fleet.flatMap(s=>s.cells));
+ for(const s of BT.fleet){btShipDraw(g,BM[0],BM[1],BM[2],s,1);if(s.cells.every(c=>BT.shots.some(x=>x.shooter!==BT.uid&&x.cell===c))){const hz=s.cells.length<2||s.cells[1]-s.cells[0]===1,c0=s.cells[0];g.fillStyle='rgba(0,0,0,.4)';g.fillRect(BM[0]+(c0%10)*BM[2]+3,BM[1]+((c0/10)|0)*BM[2]+3,(hz?s.cells.length:1)*BM[2]-6,(hz?1:s.cells.length)*BM[2]-6)}}
+ for(const s of BT.shots)if(s.shooter!==BT.uid)btMark(g,BM[0],BM[1],BM[2],s.cell,mine.has(s.cell)?'hit':'miss');
+ const now=performance.now();BT.fx=BT.fx.filter(f=>now-f.t0<750);for(const f of BT.fx){const b=f.board==='enemy'?BG:BM,age=(now-f.t0)/750,x=b[0]+(f.cell%10)*b[2]+b[2]/2,y=b[1]+((f.cell/10)|0)*b[2]+b[2]/2;g.strokeStyle=f.type==='miss'?`rgba(255,255,255,${1-age})`:`rgba(255,170,60,${1-age})`;g.lineWidth=3;g.beginPath();g.arc(x,y,b[2]*(.3+age*1.2),0,7);g.stroke()}}
+function btLoop(tok,n){if(tok!==BT.loopTok)return;btDraw(n);const r=BT.room;if(r&&r.status==='playing'&&r.turn!==BT.uid){const sh=Date.now()-BT.last>90000;if(sh!==BT.showTo){BT.showTo=sh;btBattleUI()}}requestAnimationFrame(t=>btLoop(tok,t))}
+/* ----- input ----- */
+const btPt=e=>{const r=btc.getBoundingClientRect();return[(e.clientX-r.left)/r.width*btc.width,(e.clientY-r.top)/r.height*btc.height]},btCellAt=(p,ox,oy,cs)=>{const c=Math.floor((p[0]-ox)/cs),r=Math.floor((p[1]-oy)/cs);return c<0||r<0||c>9||r>9?-1:r*10+c};
+btc.addEventListener('pointerdown',e=>{const r=BT.room;if(!r)return;const p=btPt(e);
+ if(r.status==='placing'&&!BT.placed){const c=btCellAt(p,30,30,34);if(c>=0)btPlaceCell(c)}
+ else if(r.status==='playing'&&r.turn===BT.uid&&!BT.busy){const c=btCellAt(p,BG[0],BG[1],BG[2]);if(c>=0&&!BT.shots.some(s=>s.shooter===BT.uid&&s.cell===c)){BT.sel=c;btBattleUI();sf(700,700,.03,'sine',.05)}}});
+btc.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&BT.room&&BT.room.status==='placing')BT.hover=btCellAt(btPt(e),30,30,34)});
+btc.addEventListener('pointerleave',()=>{BT.hover=-1});
+function btOpen(code){$('#bs').classList.add('on');A();startMusic('soft');BT.loopTok++;const t=BT.loopTok;requestAnimationFrame(n=>btLoop(t,n));btLobby(code)}
+$('#openBs').onclick=()=>btOpen();
+$('#bsback').onclick=()=>{BT.loopTok++;btCleanup();stopMusic();$('#bs').classList.remove('on')};
+$('#bsmute').onclick=muteAll;
+{const q=new URLSearchParams(location.search).get('room');if(q)setTimeout(()=>btOpen(q.trim().toUpperCase().slice(0,6)),500)}
 const GMS={chess:{icon:'♞',n:64,X:CX,title:'Cờ Vua',W:640,H:640,mk:['⬜','⬛'],lb:['Trắng','Đen'],col:['w','b'],init:chNew,legal:chLegal,apply:chApply,status:chStatus,at:(s,i)=>s.b[i],cell:chCell,draw:drawChess,turn:s=>s.t==='w'?0:1},
  xq:{icon:'帥',n:90,X:QX,title:'Cờ Tướng',W:544,H:602,mk:['🔴','⚫'],lb:['Đỏ','Đen'],col:['r','b'],init:xqNew,legal:xqLegal,apply:xqApply,status:xqStatus,at:(s,i)=>s.b[i],cell:xqCell,draw:drawXq,turn:s=>s.t==='r'?0:1}};
 /* --- flow --- */
